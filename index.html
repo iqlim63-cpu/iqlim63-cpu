@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الدروس</title>
+    <!-- هذا هو ملف التنسيق الذي سننشئه لاحقاً -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading">...جاري التحميل</div>
+
+    <!-- حاوية تسجيل الدخول (تظهر فقط عند عدم تسجيل الدخول) -->
+    <div id="login-container" class="container" style="display: none;">
+        <h2>تسجيل دخول الطالب</h2>
+        <p>الرجاء إدخال بريدك الإلكتروني المسجل. سنرسل لك رابطاً سحرياً للدخول.</p>
+        <input type="email" id="email-input" placeholder="example@school.com" />
+        <button id="send-link-button">إرسال رابط الدخول</button>
+        <p id="message"></p>
+    </div>
+
+    <!-- حاوية الطالب (تظهر بعد تسجيل الدخول) -->
+    <div id="dashboard-container" class="container" style="display: none;">
+        <h2>مرحباً بك يا <span id="student-name">...</span></h2>
+        <p>هذه هي دروسك:</p>
+        <div id="courses-list">
+            <!-- سيتم ملء الدروس هنا بواسطة جافاسكريبت -->
+        </div>
+        <button id="logout-button">تسجيل الخروج</button>
+    </div>
+
+    <!-- 
+      !!! هام جداً !!!
+      هذه هي مكتبات Firebase (الإصدار 8) التي يحتاجها ملف app.js
+    -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <!-- 
+      !!! هذا هو الكود الخاص بك !!!
+      لقد أخذت فقط كائن "firebaseConfig" 
+    -->
+    <script>
+      // Your web app's Firebase configuration
+      // (هذا هو الكود الحقيقي الخاص بك)
+      const firebaseConfig = {
+        apiKey: "AIzaSyAjtjaXS-IffLk9MlngacXTxSSBZP9z_vo",
+        authDomain: "mohmadfpo.firebaseapp.com",
+        projectId: "mohmadfpo",
+        storageBucket: "mohmadfpo.firebasestorage.app",
+        messagingSenderId: "458469663427",
+        appId: "1:458469663427:web:288e1bbd3fec288c057876",
+        measurementId: "G-NSZXG0JLS3"
+      };
+
+      // (هذا هو كود التهيئة للإصدار 8)
+      // تهيئة Firebase
+      firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <!-- ملف الجافاسكريبت الخاص بنا (الذي سننشئه بعد قليل) -->
+    <script src="app.js"></script>
+
+</body>
+</html>
